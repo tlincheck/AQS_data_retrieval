@@ -1,11 +1,17 @@
 # ------------------------------------------------------------------
 ### PURPOSE: ###
 
+# Prepare and clean ambient monitoring air toxics data for analysis
 # Calculate quarterly averages by pollutant/site/sampling duration
 #       Requires 24hr sample data
 # calculate annual averages from 24hr data (requires quarterly averages)
 
+# Input: AMP501 reports (raw data) in .csv or .xlsx format
+    # Prior to running script, ensure all data files are renamed to
+    # AMP501_YYYY.csv or AMP501_YYYY.xlsx where YYYY = year of data
+    # For .xlsx files, ensure that the sheet name is "Raw Data" and that the last row of the sheet is a comment line (e.g. "This data is preliminary...") so that it can be skipped when reading in the data
 
+# Output: Cleaned 
 
 # ------------------------------------------------------------------
 
@@ -34,6 +40,7 @@ filedir = os.listdir() # Returns list containing all files and dirs in cwd
 
 #%%
 ### READ In ONE YR OF DATA ###
+# TODO: Can remove this code cell in future
 
 yr = 2025 # Define year of interest
 # 1. Find & sort data file of specified yr
@@ -244,6 +251,8 @@ path = dir + '\\merged_data_raw.xlsx'
 
 #%%
 ### ADD LAT AND LON COLUMNS TO DATAFRAME ###
+
+# TODO: Pickup here to add site location data to dataframe for mapping and spatial analysis
 
 # Read in AMP350 Site Monitor page for all years
 data_files = sorted(glob.glob(dir + "\\data\\AMP350\\[A]*.xlsx")) #Create list of .xlsx files in data directory; [! ] tells glob to ignore specified symbols
